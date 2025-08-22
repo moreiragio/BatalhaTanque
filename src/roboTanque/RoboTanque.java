@@ -2,9 +2,9 @@ package roboTanque;
 
 import java.sql.SQLOutput;
 
-public class RoboTanque implements Canhao, Posicao, Cor{
+public class RoboTanque implements Canhao, Posicao, Cor {
 
-    private int x,y;
+    private int x, y;
     private CoresRGB corTanque, corCanhao;
 
     public RoboTanque(int x, int y, CoresRGB corTanque, CoresRGB corCanhao) {
@@ -16,8 +16,20 @@ public class RoboTanque implements Canhao, Posicao, Cor{
 
     @Override
     public void atirar(long cadencia) {
-        for (int i=1; i<=5; i++) {
+        for (int i = 1; i <= 5; i++) {
             System.out.println("Atirando...");
+            esperar(cadencia * 1000);
+        }
+    }
+
+    private void esperar(long cadencia) {
+        try {
+            if (cadencia > 5000) {
+                throw new IllegalArgumentException("Valor inválido");
+            }
+        Thread.sleep(cadencia);
+        } catch (InterruptedException e) {
+            System.out.println(e.getMessage());
         }
     }
 
